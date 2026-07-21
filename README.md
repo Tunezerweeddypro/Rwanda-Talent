@@ -42,6 +42,27 @@ This project is a PHP-based talent platform that includes:
 4. Ensure `uploads/`, `logs/`, and `storage/` are writable by PHP.
 5. Run `install.php` or your database migration scripts if needed.
 
+## Testing
+
+Unit tests are written with [PHPUnit](https://phpunit.de/) and live in `tests/Unit/`.
+They cover the pure helper logic in `includes/functions.php` and `includes/helpers.php`
+(input validation, sanitisation, formatting, URL/redirect safety, OTP/CSRF tokens,
+AI-moderation status logic and the file-based cache) and require **no database**.
+
+```bash
+# Install dev dependencies (first time only)
+composer install
+
+# Run the whole suite
+composer test          # or: vendor/bin/phpunit
+
+# Run with a coverage report (requires the pcov or xdebug extension)
+composer test:coverage
+```
+
+Tests run automatically on every push and pull request via GitHub Actions
+(`.github/workflows/tests.yml`) against PHP 8.1, 8.2 and 8.3.
+
 ## Security Recommendations
 - Add HTTP security headers in `config/config.php`
 - Enforce HTTPS in production
