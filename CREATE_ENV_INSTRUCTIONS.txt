@@ -1,0 +1,30 @@
+# CREATE .env FILE INSTRUCTIONS
+
+The .env file is missing and is required for the application to work.
+
+## STEPS TO FIX:
+
+1. Copy the .env.example file to .env:
+   - Open: c:\xampp\htdocs\rwanda talent\.env.example
+   - Save as: c:\xampp\htdocs\rwanda talent\.env
+
+2. Update the SITE_URL in the new .env file to match your actual path:
+   - Change: SITE_URL=http://localhost/rwanda-talent
+   - To: SITE_URL=http://localhost/rwanda%20talent
+   
+   OR if you access it without encoding:
+   - To: SITE_URL=http://localhost/rwanda talent
+
+3. Verify database credentials in .env match your XAMPP setup:
+   - DB_HOST=127.0.0.1
+   - DB_NAME=rwanda_talent (or your actual database name)
+   - DB_USER=root (default XAMPP user)
+   - DB_PASS= (default XAMPP has no password)
+
+4. Save the .env file in the project root: c:\xampp\htdocs\rwanda talent\.env
+
+5. Refresh index.php in your browser
+
+## ALTERNATIVE:
+
+If you prefer not to use .env, ensure config.local.php has SITE_NAME and SITE_URL defined.

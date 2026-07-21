@@ -1,0 +1,55 @@
+Options -Indexes
+
+# Force HTTPS
+# Commented out for local development - uncomment for production
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# Error documents
+ErrorDocument 404 /errors/404.php
+ErrorDocument 500 /errors/500.php
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# PHP upload limits and error settings
+<IfModule mod_php5.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+  php_value upload_max_filesize 512M
+  php_value post_max_size 512M
+  php_value max_execution_time 300
+  php_value memory_limit 256M
+</IfModule>
+
+<IfModule mod_php7.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+  php_value upload_max_filesize 512M
+  php_value post_max_size 512M
+  php_value max_execution_time 300
+  php_value memory_limit 256M
+</IfModule>
+
+<IfModule mod_php.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+  php_value upload_max_filesize 512M
+  php_value post_max_size 512M
+  php_value max_execution_time 300
+  php_value memory_limit 256M
+</IfModule>
+
+# Block hidden files
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.(?!well-known) - [F]
+</IfModule>

@@ -1,0 +1,253 @@
+/* ============================================================
+   Accessibility & Responsiveness Enhancements
+   ============================================================ */
+
+/* Focus indicators for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--gold);
+  color: #fff;
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 100;
+  border-radius: 0 0 6px 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Improve button accessibility */
+button, a.btn-gold, a.btn-outline-gold, .btn-table-action {
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Better form field accessibility */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--bg4);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* Required field indicators */
+.form-label .required {
+  color: var(--danger);
+  margin-left: 4px;
+}
+
+/* Error state improvements */
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--danger);
+  background-image: none;
+}
+
+.invalid-feedback {
+  display: block;
+  color: var(--danger);
+  font-size: 0.875rem;
+  margin-top: 6px;
+}
+
+/* Improve modal accessibility */
+[role="dialog"] {
+  position: fixed;
+  outline: none;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  body::before {
+    animation: none !important;
+  }
+}
+
+/* Better contrast for links */
+a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #c9a84c;
+}
+
+a:hover {
+  color: var(--gold-light);
+}
+
+/* Improve image accessibility */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Better table accessibility */
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+}
+
+th {
+  font-weight: 700;
+  background-color: var(--bg3);
+}
+
+/* Improve list accessibility */
+ul, ol {
+  margin-left: 1.5em;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* Loading state improvements */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg3) 0%,
+    var(--bg4) 50%,
+    var(--bg3) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Improved mobile navigation */
+@media (max-width: 768px) {
+  .rts-navbar {
+    flex-wrap: wrap;
+  }
+  
+  .nav-center {
+    order: 3;
+    width: 100%;
+    margin-top: 8px;
+  }
+  
+  /* Better touch targets on mobile */
+  button, a.btn-gold, .btn-table-action {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Improve form fields for mobile */
+  .form-control, .form-select {
+    font-size: 16px; /* Prevent zoom on iOS */
+    padding: 14px 16px;
+  }
+}
+
+/* Better video player accessibility */
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Improve card focus states */
+.video-card:focus-within,
+.rts-card:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-dim);
+}
+
+/* Better button focus state */
+.btn-gold:focus-visible,
+.btn-outline-gold:focus-visible,
+.action-btn:focus-visible {
+  box-shadow: 0 0 0 4px var(--gold-dim);
+}
+
+/* Improve text selection */
+::selection {
+  background-color: var(--gold);
+  color: #fff;
+}
+
+/* Print styles */
+@media print {
+  body::before {
+    display: none;
+  }
+  
+  .rts-navbar, .rts-sidebar, .rts-footer, .no-print {
+    display: none !important;
+  }
+  
+  .page-content {
+    margin-left: 0;
+    padding: 0;
+  }
+  
+  a {
+    text-decoration: none;
+  }
+}

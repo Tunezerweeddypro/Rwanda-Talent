@@ -1,0 +1,37 @@
+/.env
+/config/secrets.local.php
+/.env.local
+/.idea/
+/.vscode/
+vendor/
+/.composer/
+.DS_Store# Ignore local environment and temporary files
+/config/config.local.php
+/config/database.local.php
+/config/*.local.php
+/.env
+
+# Ignore logs and temporary storage
+/logs/
+/storage/
+/uploads/
+/assets/videos/uploads/
+
+# Ignore OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Ignore IDE settings
+.vscode/
+.idea/
+
+# Ignore backup files
+*.bak
+*~
+
+# Ignore composer and node modules (if added later)
+/vendor/
+/node_modules/

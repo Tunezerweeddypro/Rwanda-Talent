@@ -1,0 +1,23 @@
+To import the database schema into a local MySQL server:
+
+Option A — Use MySQL CLI (recommended if available):
+
+1. Open a terminal (PowerShell) and run:
+
+   """
+   mysql -u root -p rwanda_talent_show < "C:\xampp\htdocs\rwanda talent\database\rwanda_talent_show_complete.sql"
+   """
+
+   (Replace root and password as needed; adjust path if project is in a different location.)
+
+Option B — Use the provided PHP helper (no CLI required):
+
+1. Start Apache + MySQL (XAMPP).
+2. Open a browser and visit:
+   http://localhost/<your-project-folder>/tools/import_schema.php
+
+   This script will execute statements in the SQL file and then attempt to create recommended indexes.
+
+Notes:
+- The helper executes statements in a forgiving way and will continue on errors. For a fully controlled import, prefer Option A.
+- After import, verify tables exist by connecting with phpMyAdmin or running basic queries.

@@ -1,0 +1,265 @@
+<!-- ============================================================
+     Unified Dashboard Layout Template
+     Use this structure for all dashboard pages
+     ============================================================ -->
+
+<?php
+// Example: At the top of your dashboard page, include this:
+require_once __DIR__ . '/config/session.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/auth_check.php';
+
+$userId = (int)$_SESSION['user_id'];
+$GLOBALS['_hide_catbar'] = true;
+
+// Current page/tab identifier
+$currentPage = 'dashboard'; // or 'analytics', 'profile', 'upload', etc.
+?>
+<!DOCTYPE html>
+<html lang="<?php echo isset($_SESSION['language']) ? $_SESSION['language'] : 'en'; ?>" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - impano yawe</title>
+    
+    <!-- CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/dashboard-layout.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar (included globally) -->
+    <?php include __DIR__ . '/includes/navbar.php'; ?>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <div class="dashboard-main">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="dashboard-sidebar">
+                <div class="dashboard-sidebar-title">Dashboard</div>
+                
+                <a href="user/dashboard.php" class="dashboard-sidebar-item <?php echo $currentPage === 'dashboard' ? 'active' : ''; ?>">
+                    <i class="fa fa-chart-line dashboard-sidebar-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a href="user/analytics.php" class="dashboard-sidebar-item <?php echo $currentPage === 'analytics' ? 'active' : ''; ?>">
+                    <i class="fa fa-bar-chart dashboard-sidebar-icon"></i>
+                    <span>Analytics</span>
+                </a>
+                
+                <a href="user/profile.php" class="dashboard-sidebar-item <?php echo $currentPage === 'profile' ? 'active' : ''; ?>">
+                    <i class="fa fa-user-circle dashboard-sidebar-icon"></i>
+                    <span>Profile</span>
+                </a>
+                
+                <a href="user/achievements.php" class="dashboard-sidebar-item <?php echo $currentPage === 'achievements' ? 'active' : ''; ?>">
+                    <i class="fa fa-trophy dashboard-sidebar-icon"></i>
+                    <span>Achievements</span>
+                </a>
+                
+                <div class="dashboard-sidebar-title">Content</div>
+                
+                <a href="upload/upload_video.php" class="dashboard-sidebar-item <?php echo $currentPage === 'upload' ? 'active' : ''; ?>">
+                    <i class="fa fa-cloud-upload dashboard-sidebar-icon"></i>
+                    <span>Upload Video</span>
+                </a>
+                
+                <a href="user/saved_videos.php" class="dashboard-sidebar-item <?php echo $currentPage === 'saved' ? 'active' : ''; ?>">
+                    <i class="fa fa-bookmark dashboard-sidebar-icon"></i>
+                    <span>Saved Videos</span>
+                </a>
+                
+                <a href="competitions/competitions.php" class="dashboard-sidebar-item <?php echo $currentPage === 'competitions' ? 'active' : ''; ?>">
+                    <i class="fa fa-users dashboard-sidebar-icon"></i>
+                    <span>Competitions</span>
+                </a>
+                
+                <div class="dashboard-sidebar-title">Settings</div>
+                
+                <a href="user/settings.php" class="dashboard-sidebar-item <?php echo $currentPage === 'settings' ? 'active' : ''; ?>">
+                    <i class="fa fa-cog dashboard-sidebar-icon"></i>
+                    <span>Settings</span>
+                </a>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="dashboard-content">
+                <div class="dashboard-wrapper">
+                    
+                    <!-- Page Header -->
+                    <div class="dashboard-header">
+                        <div class="dashboard-header-top">
+                            <div>
+                                <h1 class="dashboard-header-title">
+                                    <i class="fa fa-chart-line dashboard-header-title-icon"></i>
+                                    Dashboard
+                                </h1>
+                                <p class="dashboard-header-subtitle">Welcome back! Here's what's happening with your channel.</p>
+                            </div>
+                            <div class="dashboard-header-actions">
+                                <a href="upload/upload_video.php" class="btn-dashboard-primary">
+                                    <i class="fa fa-cloud-upload"></i>
+                                    Upload Video
+                                </a>
+                                <button class="btn-dashboard-secondary">
+                                    <i class="fa fa-download"></i>
+                                    Export Data
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Tab Navigation -->
+                        <div class="dashboard-tabs">
+                            <a href="#overview" class="dashboard-tab active">
+                                <i class="fa fa-chart-line dashboard-tab-icon"></i>
+                                Overview
+                            </a>
+                            <a href="#recent" class="dashboard-tab">
+                                <i class="fa fa-list dashboard-tab-icon"></i>
+                                Recent Videos
+                            </a>
+                            <a href="#analytics" class="dashboard-tab">
+                                <i class="fa fa-bar-chart dashboard-tab-icon"></i>
+                                Analytics
+                            </a>
+                            <a href="#engagement" class="dashboard-tab">
+                                <i class="fa fa-heart dashboard-tab-icon"></i>
+                                Engagement
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-card-icon">
+                                <i class="fa fa-video"></i>
+                            </div>
+                            <div class="stat-card-label">Total Videos</div>
+                            <div class="stat-card-value">24</div>
+                            <div class="stat-card-change positive">
+                                <i class="fa fa-arrow-up"></i>
+                                <span>3 this month</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-icon">
+                                <i class="fa fa-eye"></i>
+                            </div>
+                            <div class="stat-card-label">Total Views</div>
+                            <div class="stat-card-value">12.5K</div>
+                            <div class="stat-card-change positive">
+                                <i class="fa fa-arrow-up"></i>
+                                <span>2.5K this week</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-icon">
+                                <i class="fa fa-thumbs-up"></i>
+                            </div>
+                            <div class="stat-card-label">Total Likes</div>
+                            <div class="stat-card-value">856</div>
+                            <div class="stat-card-change positive">
+                                <i class="fa fa-arrow-up"></i>
+                                <span>128 this week</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-icon">
+                                <i class="fa fa-comment"></i>
+                            </div>
+                            <div class="stat-card-label">Comments</div>
+                            <div class="stat-card-value">342</div>
+                            <div class="stat-card-change negative">
+                                <i class="fa fa-arrow-down"></i>
+                                <span>-12 this week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Videos Section -->
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">
+                                <i class="fa fa-film dashboard-card-title-icon"></i>
+                                Recent Videos
+                            </h2>
+                            <div class="dashboard-card-actions">
+                                <a href="user/dashboard.php" class="dashboard-card-action-btn">
+                                    <i class="fa fa-eye"></i>
+                                    View All
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-grid">
+                            <!-- Video Card -->
+                            <div class="dashboard-item">
+                                <div class="dashboard-item-image">
+                                    <img src="assets/images/thumbnails/sample.jpg" alt="Video Title">
+                                    <div class="dashboard-item-overlay">
+                                        <i class="fa fa-play-circle dashboard-item-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="dashboard-item-content">
+                                    <div class="dashboard-item-title">Amazing Dance Performance</div>
+                                    <div class="dashboard-item-meta">
+                                        <span><i class="fa fa-eye"></i> 1.2K</span>
+                                        <span><i class="fa fa-heart"></i> 156</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- More video cards... -->
+                        </div>
+                    </div>
+
+                    <!-- Analytics Section -->
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">
+                                <i class="fa fa-bar-chart dashboard-card-title-icon"></i>
+                                Channel Analytics
+                            </h2>
+                            <div class="dashboard-card-actions">
+                                <a href="user/analytics.php" class="dashboard-card-action-btn">
+                                    <i class="fa fa-chart-line"></i>
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Analytics content goes here -->
+                        <p style="color: rgba(255,255,255,0.6);">Views trend, engagement metrics, etc.</p>
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Dashboard interactivity
+        document.querySelectorAll('.dashboard-tab').forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                // Load content for selected tab
+            });
+        });
+    </script>
+</body>
+</html>
