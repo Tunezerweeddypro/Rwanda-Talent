@@ -1,0 +1,30 @@
+/* ============================================================
+   Rwanda Talent Show – Dashboard / Sidebar pages (Enhanced)
+   Hides the RTS brand from sidebar (navbar shows it instead)
+   ============================================================ */
+
+/* Hide sidebar brand on pages that have the top navbar */
+.has-navbar .sb-brand { display: none !important; }
+
+/* Navbar offset when sidebar is present */
+.has-navbar .rts-navbar {
+  margin-left: var(--side-w);
+}
+
+/* Page wrap for sidebar pages */
+.page-wrap {
+  display: flex;
+  min-height: 100vh;
+}
+
+.page-content {
+  margin-left: var(--side-w);
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+@media (max-width: 991px) {
+  .has-navbar .rts-navbar { margin-left: 0; }
+  .page-content { margin-left: 0; }
+}

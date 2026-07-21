@@ -1,0 +1,14 @@
+# Prevent PHP execution in upload directory
+<FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes
+
+# Prevent access to sensitive files
+<FilesMatch "\.htaccess|\.htpasswd|\.env">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
